@@ -10,12 +10,20 @@ const SITE = "https://biasecretariaia.vercel.app";
 
 const clinica = (nome: string) => nome.split(/ [-–|] /)[0].trim();
 
-/** Preço do piloto pelo porte estimado; sem porte, fala "a partir de". */
+/** Preço do piloto da BIA Completa pelo porte estimado; sem porte, fala "a partir de". */
 function precoPiloto(porte?: string | null) {
-  if (porte === "Média") return "R$ 397 (clínicas com 3 a 5 profissionais)";
-  if (porte === "Grande") return "R$ 697 (clínicas com 6 ou mais profissionais)";
-  return "a partir de R$ 197 (clínicas com 1 ou 2 profissionais)";
+  const mensal =
+    porte === "Média"
+      ? "R$ 797 por mês (clínicas com 3 a 5 profissionais)"
+      : porte === "Grande"
+        ? "R$ 997 por mês (clínicas com 6 ou mais profissionais)"
+        : "a partir de R$ 397 por mês (clínicas com 1 ou 2 profissionais)";
+  return `${mensal}, mais a implantação de R$ 249 (metade do preço, só no piloto)`;
 }
+
+const GARANTIA = "E tem garantia: nos primeiros 7 dias, se não gostar por qualquer motivo, eu devolvo o valor inteiro.";
+const ANALISE = "Com 30 dias, a gente senta junto e olha os números (atendimentos, consultas marcadas e faltas) para você decidir se continua.";
+const COMO_DEMO = "É só responder DEMO aqui que a BIA te atende como se você fosse paciente de uma clínica de demonstração. Para sair, mande SAIR.";
 
 export const RESPOSTAS_PRONTAS: RespostaPronta[] = [
   {
@@ -24,9 +32,10 @@ export const RESPOSTAS_PRONTAS: RespostaPronta[] = [
     texto: () =>
       [
         "Que bom! 😊",
-        "Funciona assim: um dia antes, a BIA manda a confirmação para cada paciente pelo WhatsApp da clínica. Quem precisa remarcar avisa ali mesmo, e a recepção recebe um alerta na hora para encaixar outro paciente. Toda semana vocês recebem um relatório com as faltas evitadas.",
-        "Não precisa instalar nada: eu configuro tudo em 1 dia.",
-        "Posso te mostrar funcionando em 10 minutos? Pode ser por vídeo ou passo aí na clínica. Qual dia e horário ficam melhor?",
+        "Funciona assim: a BIA atende o WhatsApp da clínica 24h. Ela agenda, confirma e remarca as consultas direto na agenda de vocês, e tira as dúvidas dos pacientes sobre valores, convênios, endereço e procedimentos.",
+        "Quando precisa de uma pessoa, ela passa a conversa para a recepção com um resumo. E quando a recepcionista responde, a BIA sai da conversa.",
+        "Não precisa instalar nada: eu configuro tudo com as informações da clínica.",
+        `Quer testar agora? ${COMO_DEMO}`,
       ].join("\n\n"),
   },
   {
@@ -35,11 +44,11 @@ export const RESPOSTAS_PRONTAS: RespostaPronta[] = [
     texto: (p) =>
       [
         "Vou ser bem transparente com você:",
-        `o teste de 30 dias tem um valor pequeno, ${precoPiloto(p.porte)}, pago no início.`,
-        "E tem garantia: nos primeiros 7 dias, se não gostar por qualquer motivo, eu devolvo o valor inteiro.",
-        "Com 30 dias, a gente senta junto e compara as faltas de antes e de depois da BIA, para você decidir se continua.",
-        "Para comparar: normalmente 1 ou 2 faltas evitadas já pagam o mês.",
-        "Antes de qualquer decisão, posso te mostrar como funciona em 10 minutos, sem compromisso. Quer marcar?",
+        `o teste de 30 dias da BIA Completa é ${precoPiloto(p.porte)}, pago no início.`,
+        GARANTIA,
+        ANALISE,
+        "Para comparar: uma recepcionista custa mais de R$ 2.500 por mês, e a BIA atende também à noite e no fim de semana.",
+        `Antes de qualquer decisão, teste você mesmo. ${COMO_DEMO}`,
       ].join("\n\n"),
   },
   {
@@ -50,20 +59,31 @@ export const RESPOSTAS_PRONTAS: RespostaPronta[] = [
         "Ótima pergunta! 😊",
         "Estamos começando aqui na região, por isso estou fazendo o teste de 30 dias com só 3 clínicas: para vocês verem o resultado na própria agenda antes de decidir qualquer coisa.",
         "Mas dá para ver funcionando agora mesmo:",
-        `1. No site tem a demonstração de como fica a conversa com o paciente: ${SITE}`,
-        "2. Melhor ainda: me passa um WhatsApp pessoal seu (ou da recepcionista) que eu mando uma confirmação de teste, igual à que o paciente recebe. Você responde e vê na hora o que acontece.",
+        `1. ${COMO_DEMO} Pergunte valor, convênio, peça para marcar uma consulta, mande um áudio.`,
+        `2. No site tem um exemplo de conversa: ${SITE}`,
         "Se preferir, mostro tudo em 10 minutos por chamada de vídeo ou passo aí na clínica.",
       ].join("\n\n"),
   },
   {
     id: "teste_enviado",
-    titulo: "Mandei a confirmação de teste",
+    titulo: "Como usar a demo",
     texto: () =>
       [
-        "Prontinho! Acabei de mandar a confirmação de teste para o número que você me passou. 📲",
-        "Responda 1 para confirmar ou 2 para remarcar e veja o que acontece. Quando o paciente escolhe remarcar, a recepção recebe um alerta na hora.",
-        "Na clínica de vocês, a mensagem sai do WhatsApp da própria clínica, com o nome e o jeito de falar de vocês.",
-        "Depois me conta o que achou!",
+        "É bem simples: responda DEMO aqui nesta conversa. 📲",
+        "A BIA vai te atender como se você fosse paciente da Clínica Sorriso Litoral, uma clínica de exemplo. Pergunte valor, convênio, endereço, tire dúvidas sobre um procedimento ou peça para marcar uma consulta. Pode mandar áudio também.",
+        "Na demonstração ela anota o pedido de horário. Na clínica de vocês, ela marca direto na agenda.",
+        "Para sair da demonstração, mande SAIR. Depois me conta o que achou!",
+      ].join("\n\n"),
+  },
+  {
+    id: "so_confirmacao",
+    titulo: "Quer só a confirmação (mais barata)",
+    texto: () =>
+      [
+        "Dá sim! Para começar, tem a BIA Confirma, a partir de R$ 197 por mês.",
+        "Ela confirma as consultas um dia antes pelo WhatsApp da clínica, lembra o paciente no dia e, quando alguém precisa remarcar, avisa a recepção na hora para encaixar outro paciente.",
+        "Sem taxa de implantação, com 7 dias de garantia. E se depois quiser a BIA atendendo e agendando 24h, é só passar para a Completa.",
+        "Quer que eu te mostre como fica a mensagem de confirmação?",
       ].join("\n\n"),
   },
   {
@@ -72,8 +92,8 @@ export const RESPOSTAS_PRONTAS: RespostaPronta[] = [
     texto: () =>
       [
         "Sem problema nenhum! A BIA não depende de convênio: ela funciona igual para atendimento particular.",
-        "E no particular cada falta pesa ainda mais, porque é o valor inteiro da consulta que deixa de entrar.",
-        "Hoje, mais ou menos quantos pacientes faltam sem avisar por semana aí?",
+        "E no particular cada paciente conta ainda mais: quem manda mensagem à noite e não recebe resposta acaba marcando em outro lugar.",
+        "Hoje, quando chega mensagem fora do horário, quem responde aí?",
       ].join("\n\n"),
   },
   {
@@ -81,9 +101,10 @@ export const RESPOSTAS_PRONTAS: RespostaPronta[] = [
     titulo: "Sem convênio + só se não tiver custo",
     texto: (p) =>
       [
-        "Que bom que gostou! E não ter convênio não é problema: a BIA funciona para atendimento particular, onde cada falta pesa ainda mais no caixa.",
-        `Sobre custo, sendo transparente: o teste de 30 dias tem um valor pequeno, ${precoPiloto(p.porte)}, pago no início. Nos primeiros 7 dias, se não gostar, eu devolvo o valor inteiro. E com 30 dias a gente compara as faltas de antes e de depois para você decidir se continua.`,
-        "Antes de qualquer decisão, posso te mostrar como funciona em 10 minutos, sem compromisso nenhum. Pode ser por vídeo ou passo aí. Qual fica melhor pra você?",
+        "Que bom que gostou! E não ter convênio não é problema: a BIA funciona para atendimento particular, onde cada paciente conta ainda mais no caixa.",
+        `Sobre custo, sendo transparente: o teste de 30 dias da BIA Completa é ${precoPiloto(p.porte)}, pago no início. Nos primeiros 7 dias, se não gostar, eu devolvo o valor inteiro. E com 30 dias a gente olha os números juntos para você decidir se continua.`,
+        "Se quiser começar só com a confirmação das consultas, tem a BIA Confirma, a partir de R$ 197 por mês.",
+        `Antes de qualquer decisão, teste sem compromisso nenhum. ${COMO_DEMO}`,
       ].join("\n\n"),
   },
   {
@@ -91,10 +112,11 @@ export const RESPOSTAS_PRONTAS: RespostaPronta[] = [
     titulo: "Perguntas para entender a clínica",
     texto: () =>
       [
-        "Para eu te mostrar como ficaria aí, me tira 3 dúvidas rápidas:",
-        "1. Mais ou menos quantos pacientes faltam sem avisar por semana?",
-        "2. Hoje quem faz a confirmação e como (ligação, mensagem)?",
-        "3. Quantos profissionais atendem na clínica?",
+        "Para eu te mostrar como ficaria aí, me tira 4 dúvidas rápidas:",
+        "1. Chegam muitas mensagens de pacientes à noite ou no fim de semana? Quem responde?",
+        "2. Onde fica a agenda hoje: Google Agenda, algum sistema ou caderno?",
+        "3. Mais ou menos quantos pacientes faltam sem avisar por semana?",
+        "4. Quantos profissionais atendem na clínica?",
       ].join("\n\n"),
   },
   {
