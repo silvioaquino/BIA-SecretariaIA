@@ -57,6 +57,26 @@ export async function temWhatsapp(numeros: string[]): Promise<Map<string, boolea
   return r;
 }
 
+/** Manda um texto pelo número comercial (instância EVOLUTION_INSTANCIA). Devolve se deu certo. */
+export async function enviarTexto(numero: string, texto: string) {
+  if (!evolutionConfigurada()) return false;
+  const base = process.env.EVOLUTION_URL!.replace(/\/$/, "");
+  const instancia = encodeURIComponent(process.env.EVOLUTION_INSTANCIA!);
+  try {
+    const res = await fetch(`${base}/message/sendText/${instancia}`, {
+      method: "POST",
+      cache: "no-store",
+      headers: { "Content-Type": "application/json", apikey: process.env.EVOLUTION_API_KEY! },
+      body: JSON.stringify({ number: numero.replace(/\D/g, ""), text: texto }),
+    });
+    if (!res.ok) console.error("envio WhatsApp", res.status);
+    return res.ok;
+  } catch (e) {
+    console.error("envio WhatsApp", e);
+    return false;
+  }
+}
+
 /**
  * Avisa a equipe (ALERTA_WHATSAPP: números de vocês dois, separados por vírgula).
  * Nunca manda para clínica: só para os números da lista. Falha de envio não derruba quem chamou.
@@ -65,23 +85,8 @@ export async function avisarEquipe(texto: string) {
   const numeros = (process.env.ALERTA_WHATSAPP ?? "").split(",").map((n) => n.replace(/\D/g, "")).filter(Boolean);
   if (!evolutionConfigurada() || numeros.length === 0) return { enviados: 0, motivo: "avisos não configurados" };
 
-  const base = process.env.EVOLUTION_URL!.replace(/\/$/, "");
-  const instancia = encodeURIComponent(process.env.EVOLUTION_INSTANCIA!);
   let enviados = 0;
-  for (const number of numeros) {
-    try {
-      const res = await fetch(`${base}/message/sendText/${instancia}`, {
-        method: "POST",
-        cache: "no-store",
-        headers: { "Content-Type": "application/json", apikey: process.env.EVOLUTION_API_KEY! },
-        body: JSON.stringify({ number, text: texto }),
-      });
-      if (res.ok) enviados++;
-      else console.error("aviso WhatsApp", number, res.status);
-    } catch (e) {
-      console.error("aviso WhatsApp", number, e);
-    }
-  }
+  for (const number of numeros) if (await enviarTexto(number, texto)) enviados++;
   return { enviados };
 }
 

@@ -41,7 +41,7 @@ export function textoDaMensagem(m: NonNullable<EventoMensagem["data"]>["message"
 }
 
 /** Número do contato: o JID normal, ou o alternativo quando vem no formato @lid. */
-function numeroDoContato(key: NonNullable<NonNullable<EventoMensagem["data"]>["key"]>) {
+export function numeroDoContato(key: NonNullable<NonNullable<EventoMensagem["data"]>["key"]>) {
   const candidatos = [key.remoteJid, key.remoteJidAlt, key.senderPn].filter(Boolean) as string[];
   const jid = candidatos.find((j) => j.endsWith("@s.whatsapp.net"));
   return jid ? jid.split("@")[0].replace(/\D/g, "") : null;

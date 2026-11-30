@@ -1,6 +1,10 @@
 // Bia SaaS: modelo de dados (Fase 1)
 // Tabelas ficam no schema "public" do Supabase. O isolamento entre clínicas
 // é feito no código (todo acesso filtra por clinicaId do usuário logado).
+//
+// ATENÇÃO: as tabelas "chats" e "n8n_chat_histories" são da BIA Completa (n8n) e
+// ficam fora do Prisma. O "prisma migrate diff" vai sugerir DROP TABLE delas:
+// sempre apague essas linhas da migração gerada.
 
 generator client {
   provider = "prisma-client"
@@ -244,6 +248,26 @@ model ColetaProspeccao {
   novos       Int       @default(0)
   atualizados Int       @default(0)
   erros       String[]
+}
+
+// ───────────── Demo da BIA Completa no número comercial ─────────────
+
+// Configurações simples (chave → valor). Ex.: "demoCompleta" = { ligada: true }
+model Configuracao {
+  chave        String   @id
+  valor        Json
+  atualizadaEm DateTime @updatedAt
+}
+
+// Quem mandou DEMO: até expirar (ou mandar SAIR), as mensagens desse número vão para a IA.
+model SessaoDemo {
+  telefone   String   @id // 55 + DDD + número
+  prospectId String?  @db.Uuid // se for clínica da lista
+  por        String // "palavra" (mandou DEMO) ou e-mail de quem liberou
+  iniciadaEm DateTime @default(now())
+  expiraEm   DateTime
+
+  @@index([expiraEm])
 }
 
 // Idempotência: o Asaas entrega webhooks "pelo menos uma vez".

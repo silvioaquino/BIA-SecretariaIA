@@ -18,6 +18,7 @@ export default async function LayoutAdmin({ children }: { children: React.ReactN
             <Link href="/admin/prospeccao" className="hover:text-bia">Prospecção</Link>
             <Link href="/admin/prospeccao/email" className="hover:text-bia">E-mail</Link>
             <Link href="/admin/prospeccao/relatorio" className="hover:text-bia">Relatório</Link>
+            <Link href="/admin/demo" className="hover:text-bia">Demo</Link>
             <form action={sair}>
               <button className="text-slate-500 hover:text-coral">Sair</button>
             </form>
