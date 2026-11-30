@@ -24,6 +24,8 @@ import { abrirSessao, decidirRota, demoLigada, encerrarSessao, sessaoAtiva, TEXT
 //    até mandar "SAIR" ou ficar 2h sem mensagem (liga/desliga em /admin/demo);
 // 3. demo do Confirma: o resto vai para EVOLUTION_REPASSAR_URL (o fluxo só responde
 //    quem recebeu uma confirmação de teste).
+const URL_COMPLETA_PADRAO = "https://wanderingechidna-n8n.cloudfy.live/webhook/bia-completa-entrada";
+
 export async function POST(request: NextRequest) {
   if (!segredoConfere(request.nextUrl.searchParams.get("token"), process.env.EVOLUTION_WEBHOOK_TOKEN)) {
     return NextResponse.json({ erro: "não autorizado" }, { status: 401 });
@@ -89,7 +91,11 @@ export async function POST(request: NextRequest) {
   }
 
   const urlConfirma = process.env.EVOLUTION_REPASSAR_URL;
-  const urlCompleta = process.env.EVOLUTION_REPASSAR_COMPLETA_URL;
+  // sem a variável, usa o fluxo da demo no n8n (sem isso a demo abre e a IA nunca responde)
+  const urlCompleta = process.env.EVOLUTION_REPASSAR_COMPLETA_URL || URL_COMPLETA_PADRAO;
+  if (paraCompleta.length && !process.env.EVOLUTION_REPASSAR_COMPLETA_URL) {
+    console.warn("EVOLUTION_REPASSAR_COMPLETA_URL não configurada: usando", URL_COMPLETA_PADRAO);
+  }
   after(async () => {
     for (const { numero, texto } of envios) await enviarTexto(numero, texto);
     for (const texto of avisos) await avisarEquipe(texto);
