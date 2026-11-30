@@ -252,7 +252,7 @@ export default function Landing() {
           </div>
           <ul className="grid gap-4 sm:grid-cols-2">
             {[
-              ["Se apresenta como assistente virtual", "Sem enganar o paciente."],
+              ["Conversa como gente", "Fala como a secretária da clínica e nunca mente: se perguntarem, diz que é virtual."],
               ["Não dá diagnóstico", "Só usa as informações que a clínica cadastrou."],
               ["Urgência vai para gente", "Orienta procurar atendimento e chama a recepção."],
               ["A recepção assume quando quiser", "Respondeu à mão? A Bia sai da conversa."],
@@ -299,7 +299,7 @@ export default function Landing() {
             {[
               ["Preciso usar o Google Agenda?", "Na Bia Completa, sim: ela marca, remarca e cancela as consultas no Google Agenda de cada profissional, que é gratuito. Se a sua clínica usa outro sistema e não quer mudar, comece pela Bia Confirma, que confirma as consultas a partir de uma planilha que a recepção preenche em 5 minutos."],
               ["A Bia pode errar?", "Ela só responde com as informações que a clínica cadastrou: valores, convênios, horários e procedimentos. O que não sabe, ela passa para a recepção. E nas primeiras semanas a gente acompanha as conversas e ajusta junto com vocês."],
-              ["Os pacientes vão achar que é um robô?", "A Bia se apresenta como assistente virtual, mas fala de um jeito próximo e simples, com o nome da sua clínica e as suas orientações. Quem quiser falar com uma pessoa é passado para a recepção."],
+              ["Os pacientes vão achar que é um robô?", "A Bia se apresenta como a secretária da clínica e conversa de um jeito próximo e simples, com o nome da sua clínica e as suas orientações. Ela não finge ser gente: se o paciente perguntar, ela conta que é a secretária virtual e oferece chamar alguém da recepção."],
               ["Ela usa o WhatsApp da clínica?", "Sim. As mensagens saem do número que seus pacientes já conhecem, e a recepção continua vendo e respondendo as conversas normalmente."],
               ["Qual a diferença entre o Confirma e a Completa?", "O Confirma cuida das confirmações, dos lembretes e dos avisos de remarcação. A Completa faz tudo isso e ainda atende o WhatsApp 24h: agenda, remarca, tira dúvidas gerais e tira dúvidas sobre os procedimentos."],
               ["Dá para testar antes?", "Sim. Mande DEMO no nosso WhatsApp e converse com a Bia como se fosse paciente de uma clínica de exemplo. Para sair, é só mandar SAIR."],

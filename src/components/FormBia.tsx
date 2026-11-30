@@ -277,7 +277,7 @@ export function FormBia({
         <Texto nome="informacoesExtras" rotulo="Outras informações que a Bia deve saber" valor={inicial.informacoesExtras} ajuda="Perguntas frequentes, regras de remarcação, política de atraso…" linhas={5} />
 
         <div className="rounded-xl bg-gelo p-4 text-sm text-slate-700">
-          A Bia se apresenta como <strong>assistente virtual</strong>, não dá diagnóstico e, em caso de urgência,
+          A Bia se apresenta como <strong>secretária da clínica</strong> e, se o paciente perguntar, conta que é virtual. Ela não dá diagnóstico e, em caso de urgência,
           orienta procurar o pronto atendimento e chama a recepção.
         </div>
 

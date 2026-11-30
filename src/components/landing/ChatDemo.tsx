@@ -6,7 +6,7 @@ import { useEffect, useState } from "react";
 // Conversa de EXEMPLO (fictícia): paciente à noite, a Bia tira a dúvida e marca a consulta na agenda.
 const ROTEIRO: { de: "bia" | "paciente" | "sistema"; texto: string }[] = [
   { de: "paciente", texto: "Boa noite! Vocês fazem clareamento? Aceitam Odontoprev?" },
-  { de: "bia", texto: "Boa noite! 😊 Aqui é a Bia, assistente virtual da Clínica Sorriso. Fazemos sim, com a Dra. Ana, e a avaliação é pelo Odontoprev." },
+  { de: "bia", texto: "Boa noite! 😊 Aqui é a Bia, secretária da Clínica Sorriso. Fazemos sim, com a Dra. Ana, e a avaliação é pelo Odontoprev." },
   { de: "bia", texto: "Quer marcar a avaliação? Tenho quinta às 9h ou às 14h." },
   { de: "paciente", texto: "Quinta às 14h. Sou a Maria Souza" },
   { de: "bia", texto: "Pronto, Maria! Avaliação marcada com a Dra. Ana na quinta, às 14h. Na véspera eu te mando a confirmação 😉" },
