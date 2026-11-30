@@ -103,7 +103,7 @@ export async function POST(request: NextRequest) {
       await repassar(urlConfirma, Array.isArray(corpo) ? JSON.stringify(paraConfirma) : bruto);
     }
     // a Completa espera um evento por vez
-    if (urlCompleta) for (const ev of paraCompleta) await repassar(urlCompleta, JSON.stringify(ev));
+    if (urlCompleta) for (const ev of paraCompleta) await repassar(urlCompleta, JSON.stringify(comNumeroReal(ev)));
   });
 
   return NextResponse.json({ ok: true, resultados, repassados: paraConfirma.length + paraCompleta.length });
@@ -133,6 +133,16 @@ async function abrirDemo(ev: EventoMensagem, numero: string, envios: { numero: s
     }
   }
   return p ? "aberta para clínica da lista" : "aberta";
+}
+
+/**
+ * O WhatsApp às vezes manda o contato como "…@lid" (id interno) e o número de verdade em remoteJidAlt.
+ * O fluxo da Completa responde para remoteJid: troca pelo número real para a resposta chegar.
+ */
+function comNumeroReal(ev: EventoMensagem): EventoMensagem {
+  const key = ev.data?.key;
+  if (!key?.remoteJid?.endsWith("@lid") || !key.remoteJidAlt?.endsWith("@s.whatsapp.net")) return ev;
+  return { ...ev, data: { ...ev.data, key: { ...key, remoteJid: key.remoteJidAlt, remoteJidAlt: key.remoteJid } } };
 }
 
 async function repassar(url: string, corpo: string) {
