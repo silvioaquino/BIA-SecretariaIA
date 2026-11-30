@@ -3,13 +3,14 @@
 import Image from "next/image";
 import { useEffect, useState } from "react";
 
-// Conversa de EXEMPLO (fictícia) mostrando a confirmação e a remarcação.
+// Conversa de EXEMPLO (fictícia): paciente à noite, a Bia tira a dúvida e marca a consulta na agenda.
 const ROTEIRO: { de: "bia" | "paciente" | "sistema"; texto: string }[] = [
-  { de: "bia", texto: "Oi, Maria! Aqui é a Bia, assistente virtual da Clínica Sorriso 😊" },
-  { de: "bia", texto: "Sua consulta com a Dra. Ana é amanhã, terça, às 14h.\n\nResponda:\n1 para confirmar\n2 para remarcar" },
-  { de: "paciente", texto: "2" },
-  { de: "bia", texto: "Sem problema! Já avisei a recepção, e ela vai te chamar para combinar um novo horário 👍" },
-  { de: "sistema", texto: "Recepção avisada: Maria pediu para remarcar. O horário de terça às 14h ficou livre." },
+  { de: "paciente", texto: "Boa noite! Vocês fazem clareamento? Aceitam Odontoprev?" },
+  { de: "bia", texto: "Boa noite! 😊 Aqui é a Bia, assistente virtual da Clínica Sorriso. Fazemos sim, com a Dra. Ana, e a avaliação é pelo Odontoprev." },
+  { de: "bia", texto: "Quer marcar a avaliação? Tenho quinta às 9h ou às 14h." },
+  { de: "paciente", texto: "Quinta às 14h. Sou a Maria Souza" },
+  { de: "bia", texto: "Pronto, Maria! Avaliação marcada com a Dra. Ana na quinta, às 14h. Na véspera eu te mando a confirmação 😉" },
+  { de: "sistema", texto: "Marcado na agenda: Maria Souza, avaliação com a Dra. Ana, quinta às 14h." },
 ];
 
 export function ChatDemo() {
@@ -41,7 +42,7 @@ export function ChatDemo() {
             <p className="text-[11px] text-menta">online</p>
           </div>
         </div>
-        <div className="flex h-[400px] flex-col gap-2 overflow-hidden p-3 text-grafite" aria-live="polite">
+        <div className="flex h-[400px] flex-col justify-end gap-2 overflow-hidden p-3 text-grafite" aria-live="polite">
           {ROTEIRO.slice(0, visiveis).map((m, i) =>
             m.de === "sistema" ? (
               <div key={i} className="animate-entrar mx-auto mt-1 max-w-[95%] rounded-xl bg-coral px-3 py-2 text-center text-[12px] font-semibold text-white shadow">

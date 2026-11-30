@@ -8,7 +8,7 @@ const TIPOS = {
     nome: "Odontologia",
     emoji: "🦷",
     mensagem: "Sua avaliação com a Dra. Ana é amanhã às 9h. Chegue 10 minutos antes, tá? Responda 1 para confirmar ou 2 para remarcar.",
-    extras: ["Convite para a revisão de 6 meses", "Lembrete de retorno de tratamento", "Lista de espera para encaixes"],
+    extras: ["Convite para a revisão de 6 meses", "Lembrete de retorno de tratamento", "Explica clareamento, implante e limpeza"],
   },
   medica: {
     nome: "Clínicas médicas",

@@ -21,7 +21,7 @@ export type InfoProduto = {
 export const PRODUTOS: Record<Produto, InfoProduto> = {
   CONFIRMA: {
     nome: "Bia Confirma",
-    slogan: "Acaba com as faltas",
+    slogan: "Comece só com a confirmação",
     resumo: "Confirma cada consulta no WhatsApp, avisa a recepção quando alguém precisa remarcar e mostra quanto você recuperou.",
     recursos: [
       "Confirmação na véspera: “1 confirma · 2 remarca”",
@@ -36,14 +36,13 @@ export const PRODUTOS: Record<Produto, InfoProduto> = {
   COMPLETA: {
     nome: "Bia Completa",
     slogan: "Uma secretária 24h no WhatsApp",
-    resumo: "Tudo do Confirma, mais uma secretária que responde, agenda e remarca a qualquer hora, inclusive de madrugada e no fim de semana.",
+    resumo: "Atende o WhatsApp da clínica a qualquer hora: agenda, confirma e remarca as consultas e tira as dúvidas dos pacientes, inclusive à noite e no fim de semana.",
     recursos: [
-      "Tudo do Bia Confirma",
-      "Atendimento 24h: endereço, convênios, valores e preparo de exames",
+      "Agenda, remarca e cancela direto no Google Agenda",
+      "Confirma na véspera e lembra no dia (tudo do Bia Confirma)",
+      "Tira dúvidas 24h: endereço, horários, convênios e valores",
+      "Tira dúvidas sobre os procedimentos e encaminha para a avaliação",
       "Entende áudio e foto",
-      "Agenda, remarca e cancela (Google Agenda ou pré-agendamento)",
-      "Lista de espera: vaga desmarcada vira consulta",
-      "Reativação de pacientes sumidos há mais de 6 meses",
       "Passa para a recepção com o resumo da conversa",
     ],
     precos: { PEQUENA: 397, MEDIA: 797, GRANDE: 997 },

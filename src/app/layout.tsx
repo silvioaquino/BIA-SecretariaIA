@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(process.env.APP_URL ?? "http://localhost:3000"),
   title: "Bia · Secretária IA para clínicas",
   description:
-    "Confirmação automática de consultas e atendimento no WhatsApp para clínicas.",
+    "Secretária IA que atende o WhatsApp da clínica 24h: agenda, confirma, remarca e tira dúvidas dos pacientes.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
